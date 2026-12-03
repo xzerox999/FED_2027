@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Gran Libro Interactivo SQL — Indicadores FED 2026–2027</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR EDITORIAL -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">SQL</div>
+      <div>
+        <div class="brand-title">El Gran Libro Interactivo SQL · FED 2026–2027</div>
+        <div class="brand-sub">20 Scripts Oficiales MINSA-OGEI Completos · Explicación Paso a Paso · Puente a BDInfoHis_2020</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="mode-group" role="group" aria-label="Modo de visualización">
+        <button type="button" class="btn-mode active" data-view-mode="split">⚡ Dividido (Libro + SQL)</button>
+        <button type="button" class="btn-mode" data-view-mode="book">📖 Solo Libro</button>
+        <button type="button" class="btn-mode" data-view-mode="code">💻 Solo Script SQL</button>
+      </div>
+
+      <button type="button" id="btnGlossary" class="btn-action highlight">🎓 Escuela Maestra T-SQL (8 Patrones)</button>
+      <button type="button" id="btnTheme" class="btn-action" title="Alternar modo oscuro / papel libro">🌗 Modo Papel / Noche</button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="app-shell">
+    <!-- ÍNDICE LATERAL DE LOS 20 CAPÍTULOS -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="progress-box">
+          <div class="progress-row">
+            <span>Tu Progreso de Estudio</span>
+            <span id="progressText">0 de 20</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <input
+          type="search"
+          id="globalSearch"
+          class="search-input"
+          placeholder="🔎 Buscar código (ej. SI-03.01, 82947, O23, 96150)..."
+        />
+
+        <div class="filter-pills">
+          <button type="button" class="pill active" data-filter="all">Todos (20)</button>
+          <button type="button" class="pill" data-filter="nuevos">✨ Nuevos (6)</button>
+          <button type="button" class="pill" data-filter="materno">🤰 Materno</button>
+          <button type="button" class="pill" data-filter="amber">🧪 ITU/Glucosa</button>
+          <button type="button" class="pill" data-filter="infantil">👶 Infantil</button>
+          <button type="button" class="pill" data-filter="adolescente">🎓 Adolesc.</button>
+          <button type="button" class="pill" data-filter="mental">🧠 Mental/VIF</button>
+          <button type="button" class="pill" data-filter="paquete">🛡️ Paquetes MC</button>
+        </div>
+      </div>
+
+      <nav id="chapterList" class="chapter-list" aria-label="Capítulos de scripts FED 2027"></nav>
+    </aside>
+
+    <!-- ÁREA DE ESTUDIO: LIBRO INTERACTIVO + VISOR DE SCRIPT COMPLETO -->
+    <main id="workspace" class="workspace mode-split">
+      <!-- Panel Izquierdo: Libro Didáctico -->
+      <section id="bookPane" class="book-pane"></section>
+
+      <!-- Panel Derecho: Código SQL Oficial Completo -->
+      <section class="code-pane">
+        <div class="code-toolbar">
+          <div class="code-top-row">
+            <span id="sqlFileName" class="file-title">Cargando script...</span>
+            <div class="code-controls">
+              <input type="search" id="codeSearchInput" class="code-search" placeholder="Buscar en este SQL..." />
+              <span id="codeSearchCount" style="font-size:11px;color:#34d399;font-weight:700;"></span>
+              <button type="button" id="btnNextHit" class="btn-mini" title="Siguiente coincidencia">↓</button>
+              <button type="button" id="btnFontMinus" class="btn-mini" title="Reducir letra">A-</button>
+              <button type="button" id="btnFontPlus" class="btn-mini" title="Aumentar letra">A+</button>
+              <button type="button" id="btnCopySql" class="btn-mini">📋 Copiar</button>
+              <button type="button" id="btnDownloadSql" class="btn-mini">⬇️ .SQL</button>
+            </div>
+          </div>
+          <div id="landmarksBar" class="landmarks-bar" title="Saltar directamente a cada bloque del script"></div>
+        </div>
+
+        <div id="sqlScroller" class="sql-scroller"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ESCUELA MAESTRA DE PATRONES T-SQL -->
+  <div id="glossaryModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2 style="font-size:18px;font-weight:900;">🎓 Escuela Maestra T-SQL — Los 8 Patrones Secretos de OGEI / MIDIS</h2>
+          <p style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">Domina estas 8 estructuras y podrás leer cualquier script ministerial en minutos.</p>
+        </div>
+        <button type="button" id="btnCloseGlossary" class="btn-action">✕ Cerrar</button>
+      </div>
+      <div id="glossaryBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data/scripts_raw.js"></script>
+  <script src="data/pedagogia_fed2027.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
