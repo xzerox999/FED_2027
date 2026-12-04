@@ -2,38 +2,66 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>El Gran Libro Interactivo SQL — Indicadores FED 2026–2027</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- FONDO ANIMADO CANVAS (RED RELACIONAL 3D SUAVE) -->
+  <canvas id="bgParticlesCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- BACKDROP PARA MENÚ MÓVIL -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
   <!-- BARRA SUPERIOR EDITORIAL -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-badge">SQL</div>
-      <div>
+      <button type="button" id="btnMobileMenu" class="btn-mobile-menu" aria-label="Abrir índice de capítulos" title="Índice de 20 capítulos">
+        <span>☰</span>
+        <span class="mobile-menu-label">Capítulos</span>
+      </button>
+
+      <div class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 40 40" class="brand-svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#c7d2fe" stop-opacity="0.7"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="20" cy="11" rx="11" ry="4.5" fill="none" stroke="url(#logoGrad)" stroke-width="2.2"/>
+          <path d="M9 11 v18 c0 2.5 4.9 4.5 11 4.5 s11 -2 11 -4.5 v-18" fill="none" stroke="url(#logoGrad)" stroke-width="2.2"/>
+          <path d="M9 20 c0 2.5 4.9 4.5 11 4.5 s11 -2 11 -4.5" fill="none" stroke="url(#logoGrad)" stroke-width="1.8" opacity="0.85"/>
+        </svg>
+      </div>
+
+      <div class="brand-copy">
         <div class="brand-title">El Gran Libro Interactivo SQL · FED 2026–2027</div>
-        <div class="brand-sub">20 Scripts Oficiales MINSA-OGEI Completos · Explicación Paso a Paso · Puente a BDInfoHis_2020</div>
+        <div class="brand-sub">20 Scripts Oficiales MINSA-OGEI · Explicación Paso a Paso · <span class="author-pill">Hecho por xzerox</span></div>
       </div>
     </div>
 
     <div class="topbar-actions">
       <div class="mode-group" role="group" aria-label="Modo de visualización">
-        <button type="button" class="btn-mode active" data-view-mode="split">⚡ Dividido (Libro + SQL)</button>
-        <button type="button" class="btn-mode" data-view-mode="book">📖 Solo Libro</button>
-        <button type="button" class="btn-mode" data-view-mode="code">💻 Solo Script SQL</button>
+        <button type="button" class="btn-mode active" data-view-mode="book">📖 Solo Libro</button>
+        <button type="button" class="btn-mode" data-view-mode="split">⚡ Dividido</button>
+        <button type="button" class="btn-mode" data-view-mode="code">💻 Solo SQL</button>
       </div>
 
-      <button type="button" id="btnGlossary" class="btn-action highlight">🎓 Escuela Maestra T-SQL (8 Patrones)</button>
-      <button type="button" id="btnTheme" class="btn-action" title="Alternar modo oscuro / papel libro">🌗 Modo Papel / Noche</button>
+      <button type="button" id="btnGlossary" class="btn-action highlight">🎓 <span class="hide-xs">Escuela T-SQL (8)</span><span class="show-xs">T-SQL</span></button>
+      <button type="button" id="btnTheme" class="btn-action" title="Alternar modo oscuro / papel libro">🌗 <span class="hide-xs">Papel / Noche</span></button>
     </div>
   </header>
 
   <!-- CONTENEDOR PRINCIPAL -->
   <div class="app-shell">
-    <!-- ÍNDICE LATERAL DE LOS 20 CAPÍTULOS -->
-    <aside class="sidebar">
+    <!-- ÍNDICE LATERAL DE LOS 20 CAPÍTULOS (DRAWER EN MÓVIL) -->
+    <aside id="sidebarDrawer" class="sidebar" aria-label="Navegación de capítulos">
+      <div class="sidebar-mobile-bar">
+        <span>📚 Índice de Scripts (20)</span>
+        <button type="button" id="btnCloseSidebar" class="btn-mini" aria-label="Cerrar índice">✕ Cerrar</button>
+      </div>
+
       <div class="sidebar-head">
         <div class="progress-box">
           <div class="progress-row">
@@ -49,7 +77,7 @@
           type="search"
           id="globalSearch"
           class="search-input"
-          placeholder="🔎 Buscar código (ej. SI-03.01, 82947, O23, 96150)..."
+          placeholder="🔎 Buscar código (ej. SI-03.01, 82947, O23)..."
         />
 
         <div class="filter-pills">
@@ -65,10 +93,14 @@
       </div>
 
       <nav id="chapterList" class="chapter-list" aria-label="Capítulos de scripts FED 2027"></nav>
+
+      <div class="sidebar-foot">
+        <span>✨ Diseñado &amp; desarrollado · <strong>Hecho por xzerox</strong></span>
+      </div>
     </aside>
 
-    <!-- ÁREA DE ESTUDIO: LIBRO INTERACTIVO + VISOR DE SCRIPT COMPLETO -->
-    <main id="workspace" class="workspace mode-split">
+    <!-- ÁREA DE ESTUDIO: INICIA SIEMPRE EN MODO SOLO LIBRO -->
+    <main id="workspace" class="workspace mode-book">
       <!-- Panel Izquierdo: Libro Didáctico -->
       <section id="bookPane" class="book-pane"></section>
 
@@ -100,7 +132,7 @@
     <div class="modal-panel">
       <div class="modal-head">
         <div>
-          <h2 style="font-size:18px;font-weight:900;">🎓 Escuela Maestra T-SQL — Los 8 Patrones Secretos de OGEI / MIDIS</h2>
+          <h2 style="font-size:17px;font-weight:900;">🎓 Escuela Maestra T-SQL — Los 8 Patrones Secretos de OGEI / MIDIS</h2>
           <p style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">Domina estas 8 estructuras y podrás leer cualquier script ministerial en minutos.</p>
         </div>
         <button type="button" id="btnCloseGlossary" class="btn-action">✕ Cerrar</button>

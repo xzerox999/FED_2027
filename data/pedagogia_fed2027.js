@@ -1045,7 +1045,7 @@ window.FED_PEDAGOGIA = {
       lineaTiempo: [
         { etiqueta: "Día 0: Captación Positiva", ventana: "APN + 96150.01 + R456/Z133", color: "rose", detalle: "Activa la ruta crítica de protección materna." },
         { etiqueta: "0 a 15 días", ventana: "Dx T740-T749 ó Y04-Y08", color: "amber", detalle: "Confirmación diagnóstica del síndrome de maltrato / agresión." },
-        { etiqueta: "Antes del parto (int. 7-30d)", ventana: "2 CSM + 6 Psicoterapias", color: "emerald", detalle: "Cada sesión debe ir acompañada del código Dx de violencia en su id_cita." }
+        { etiqueta: "Antes del parto (int. 3-30d)", ventana: "2 CSM + 6 Psicoterapias", color: "emerald", detalle: "Cada sesión debe ir acompañada del código Dx de violencia en su id_cita." }
       ],
       pasosLibro: [
         {

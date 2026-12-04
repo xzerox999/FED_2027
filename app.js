@@ -13,7 +13,7 @@
   let currentCode = 'SI-02.02';
   let currentFilter = 'all';
   let searchQuery = '';
-  let viewMode = 'split'; // split | book | code
+  let viewMode = 'book'; // Siempre inicia en Solo Libro (book | split | code)
   let codeFontSize = 13;
   let searchHits = [];
   let searchHitIdx = -1;
@@ -28,6 +28,110 @@
   const orderedCodes = Object.keys(PED).sort((a, b) => (PED[a].orden || 99) - (PED[b].orden || 99));
   if (!RAW[currentCode] && orderedCodes.length) {
     currentCode = orderedCodes[0];
+  }
+
+  // ================= ILUSTRACIONES SVG 3D ANIMADAS POR EJE CLÍNICO =================
+  function getThemeSvgIllustration(familia) {
+    if (familia === 'materno') {
+      return `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="matG1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#e11d48"/>
+            </linearGradient>
+            <linearGradient id="matG2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#6366f1"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(244,63,94,0.28)" stroke-width="2" class="anim-pulse"/>
+          <g class="anim-orbit">
+            <circle cx="60" cy="14" r="4.5" fill="#38bdf8"/>
+            <circle cx="106" cy="60" r="3.5" fill="#34d399"/>
+          </g>
+          <g class="anim-float">
+            <path d="M60 22 L90 34 V58 C90 79 77 93 60 101 C43 93 30 79 30 58 V34 Z" fill="url(#matG2)" opacity="0.24" stroke="#93c5fd" stroke-width="2"/>
+            <path d="M60 47 C55 39 42 40 42 52 C42 63 60 75 60 75 C60 75 78 63 78 52 C78 40 65 39 60 47 Z" fill="url(#matG1)" stroke="#fecdd3" stroke-width="1.5"/>
+          </g>
+        </svg>`;
+    }
+    if (familia === 'amber') {
+      return `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="labG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="45" fill="none" stroke="rgba(245,158,11,0.28)" stroke-width="2" class="anim-pulse"/>
+          <g class="anim-float">
+            <path d="M48 24 H72 M53 24 V46 L35 84 C33 89 36 95 42 95 H78 C84 95 87 89 85 84 L67 46 V24" fill="rgba(245,158,11,0.14)" stroke="#fcd34d" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M41 72 H79 L83 84 C84 87 82 91 78 91 H42 C38 91 36 87 37 84 Z" fill="url(#labG)" opacity="0.88"/>
+            <circle cx="52" cy="68" r="3" fill="#fef3c7" class="anim-bubble-1"/>
+            <circle cx="66" cy="64" r="2.5" fill="#fef3c7" class="anim-bubble-2"/>
+          </g>
+        </svg>`;
+    }
+    if (familia === 'infantil' || familia === 'paquete') {
+      return `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+            <linearGradient id="cubeL" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#1e3a8a"/>
+            </linearGradient>
+            <linearGradient id="cubeR" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(6,182,212,0.28)" stroke-width="2" stroke-dasharray="6 4" class="anim-orbit"/>
+          <g class="anim-float">
+            <polygon points="60,26 92,43 60,60 28,43" fill="url(#cubeTop)" stroke="#cffafe" stroke-width="1.5"/>
+            <polygon points="28,43 60,60 60,94 28,77" fill="url(#cubeL)" stroke="#7dd3fc" stroke-width="1.5"/>
+            <polygon points="92,43 92,77 60,94 60,60" fill="url(#cubeR)" stroke="#6ee7b7" stroke-width="1.5"/>
+            <path d="M52 43 H68 M60 35 V51" stroke="#083344" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>`;
+    }
+    if (familia === 'mental') {
+      return `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(139,92,246,0.32)" stroke-width="2" class="anim-pulse"/>
+          <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(244,63,94,0.35)" stroke-width="2" class="anim-dash"/>
+          <g class="anim-float">
+            <path d="M60 30 C44 30 34 42 36 56 C37 68 46 76 60 88 C74 76 83 68 84 56 C86 42 76 30 60 30 Z" fill="rgba(139,92,246,0.28)" stroke="#c4b5fd" stroke-width="2.2"/>
+            <polyline points="42,58 51,58 55,47 61,68 66,54 70,58 78,58" fill="none" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>`;
+    }
+    return `
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="45" fill="none" stroke="rgba(16,185,129,0.3)" stroke-width="2" class="anim-pulse"/>
+        <g class="anim-orbit">
+          <circle cx="60" cy="15" r="4" fill="#10b981"/>
+          <circle cx="60" cy="105" r="4" fill="#38bdf8"/>
+        </g>
+        <g class="anim-float">
+          <polygon points="60,24 88,42 88,78 60,96 32,78 32,42" fill="rgba(16,185,129,0.22)" stroke="#6ee7b7" stroke-width="2.2"/>
+          <circle cx="60" cy="60" r="14" fill="#10b981" opacity="0.85"/>
+          <path d="M54 60 L58 64 L67 55" fill="none" stroke="#ecfdf5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>`;
+  }
+
+  function getProfSvgAvatar() {
+    return `
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="20" fill="rgba(255,255,255,0.14)"/>
+        <path d="M10 17 L24 10 L38 17 L24 24 Z" fill="#fde047" stroke="#fef9c3" stroke-width="1.3"/>
+        <circle cx="24" cy="27" r="9" fill="#fed7aa"/>
+        <g class="anim-blink">
+          <circle cx="20.5" cy="26" r="1.4" fill="#1e293b"/>
+          <circle cx="27.5" cy="26" r="1.4" fill="#1e293b"/>
+        </g>
+        <path d="M20.5 30.5 Q24 33.5 27.5 30.5" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>`;
   }
 
   // ================= ESCAPE & RESALTADOR SINTÁCTICO T-SQL =================
@@ -151,6 +255,7 @@
     listEl.querySelectorAll('.chapter-item').forEach((el) => {
       el.addEventListener('click', () => {
         currentCode = el.getAttribute('data-code');
+        closeSidebarDrawer();
         renderAll();
       });
     });
@@ -228,25 +333,32 @@
     const nextCode = curIdx < orderedCodes.length - 1 ? orderedCodes[curIdx + 1] : null;
 
     pane.innerHTML = `
-      <div class="hero-card">
-        <div class="hero-eyebrow">
-          <span class="hero-compromiso">${escHtml(p.compromiso)}</span>
-          <button type="button" id="btnToggleDone" class="btn-mastered ${isDone ? 'done' : ''}">
-            ${isDone ? '✓ Capítulo Dominado' : '☆ Marcar como Estudiado'}
-          </button>
-        </div>
-        <h1 class="hero-title">${escHtml(p.codigo)} — ${escHtml(p.tituloCorto)}</h1>
-        <p class="hero-official">${escHtml(p.tituloOficial)}</p>
-        <div class="hero-stats">
-          <span class="stat-chip">📌 Estado: <strong>${escHtml(p.estado2027)}${p.exCodigo && p.exCodigo !== p.codigo ? ' (Antes ' + escHtml(p.exCodigo) + ')' : ''}</strong></span>
-          <span class="stat-chip">🧠 Complejidad: <strong>${escHtml(p.dificultad)}</strong></span>
-          <span class="stat-chip">📄 Archivo: <strong>${r.lineCount} líneas (${r.sizeKb} KB)</strong></span>
-          <span class="stat-chip">🗄️ Fuentes: <strong>${escHtml((p.fuentes || []).join(' + '))}</strong></span>
+      <div class="hero-card" id="heroCard3d">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="hero-compromiso">${escHtml(p.compromiso)}</span>
+              <button type="button" id="btnToggleDone" class="btn-mastered ${isDone ? 'done' : ''}">
+                ${isDone ? '✓ Capítulo Dominado' : '☆ Marcar como Estudiado'}
+              </button>
+            </div>
+            <h1 class="hero-title">${escHtml(p.codigo)} — ${escHtml(p.tituloCorto)}</h1>
+            <p class="hero-official">${escHtml(p.tituloOficial)}</p>
+            <div class="hero-stats">
+              <span class="stat-chip">📌 Estado: <strong>${escHtml(p.estado2027)}${p.exCodigo && p.exCodigo !== p.codigo ? ' (Antes ' + escHtml(p.exCodigo) + ')' : ''}</strong></span>
+              <span class="stat-chip">🧠 Complejidad: <strong>${escHtml(p.dificultad)}</strong></span>
+              <span class="stat-chip">📄 Archivo: <strong>${r.lineCount} líneas (${r.sizeKb} KB)</strong></span>
+              <span class="stat-chip">🗄️ Fuentes: <strong>${escHtml((p.fuentes || []).join(' + '))}</strong></span>
+            </div>
+          </div>
+          <div class="hero-3d-stage" title="Modelo visual animado del eje ${escHtml(p.familia)}">
+            ${getThemeSvgIllustration(p.familia)}
+          </div>
         </div>
       </div>
 
       <div class="prof-box">
-        <div class="prof-avatar">👨‍🏫</div>
+        <div class="prof-avatar">${getProfSvgAvatar()}</div>
         <div>
           <div class="prof-label">Explicación Magistral (En Cristiano)</div>
           <p class="prof-text">${escHtml(p.analogiaProfesor)}</p>
@@ -311,13 +423,19 @@
         <ul class="audit-list">${audits}</ul>
       </div>
 
-      <div style="display:flex;justify-content:space-between;gap:12px;padding-top:6px;">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:6px;">
         ${prevCode ? `<button type="button" class="btn-action" id="btnPrevCh">← Anterior: ${escHtml(prevCode)} (${escHtml(PED[prevCode].tituloCorto)})</button>` : '<span></span>'}
         ${nextCode ? `<button type="button" class="btn-action highlight" id="btnNextCh">Siguiente: ${escHtml(nextCode)} (${escHtml(PED[nextCode].tituloCorto)}) →</button>` : '<span></span>'}
       </div>
+
+      <footer class="book-footer">
+        <span>📘 El Gran Libro Interactivo SQL · FED 2026–2027 (MINSA-OGEI)</span>
+        <span>✨ <strong>Hecho por xzerox</strong> · 100% Offline &amp; Responsivo</span>
+      </footer>
     `;
 
     pane.scrollTop = 0;
+    attachHero3dTilt();
 
     document.getElementById('btnToggleDone').addEventListener('click', () => {
       studiedMap[currentCode] = !studiedMap[currentCode];
@@ -332,7 +450,7 @@
       btn.addEventListener('click', () => {
         const ln = Number(btn.getAttribute('data-jump-line') || 1);
         if (viewMode === 'book') {
-          setViewMode('split');
+          setViewMode(window.innerWidth <= 900 ? 'code' : 'split');
         }
         jumpToSqlLine(ln);
       });
@@ -470,12 +588,115 @@
     renderCodePane();
   }
 
+  // ================= EFECTO 3D TILT + CANVAS AMBIENTAL + DRAWER MÓVIL =================
+  function attachHero3dTilt() {
+    const card = document.getElementById('heroCard3d');
+    if (!card || window.matchMedia('(pointer: coarse)').matches) return;
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(1100px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
+    });
+  }
+
+  function openSidebarDrawer() {
+    const sb = document.getElementById('sidebarDrawer');
+    const bd = document.getElementById('sidebarBackdrop');
+    if (sb) sb.classList.add('open');
+    if (bd) bd.classList.add('open');
+  }
+
+  function closeSidebarDrawer() {
+    const sb = document.getElementById('sidebarDrawer');
+    const bd = document.getElementById('sidebarBackdrop');
+    if (sb) sb.classList.remove('open');
+    if (bd) bd.classList.remove('open');
+  }
+
+  function initAmbientCanvas() {
+    const canvas = document.getElementById('bgParticlesCanvas');
+    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = 0, h = 0;
+    const count = window.innerWidth < 700 ? 18 : 34;
+    const nodes = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    for (let i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.38,
+        vy: (Math.random() - 0.5) * 0.38,
+        r: 1.5 + Math.random() * 2
+      });
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      const isPaper = document.body.classList.contains('theme-paper');
+      const dotColor = isPaper ? 'rgba(99, 102, 241, 0.25)' : 'rgba(56, 189, 248, 0.32)';
+      const lineRgb = isPaper ? '99, 102, 241' : '99, 102, 241';
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > w) a.vx *= -1;
+        if (a.y < 0 || a.y > h) a.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 135) * (isPaper ? 0.1 : 0.16)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
   // ================= INICIALIZACIÓN DE EVENTOS =================
   document.addEventListener('DOMContentLoaded', () => {
     const savedTheme = localStorage.getItem(STORAGE_THEME);
     if (savedTheme === 'paper') {
       document.body.classList.add('theme-paper');
     }
+
+    setViewMode('book');
+
+    const btnMobileMenu = document.getElementById('btnMobileMenu');
+    const btnCloseSidebar = document.getElementById('btnCloseSidebar');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    if (btnMobileMenu) btnMobileMenu.addEventListener('click', openSidebarDrawer);
+    if (btnCloseSidebar) btnCloseSidebar.addEventListener('click', closeSidebarDrawer);
+    if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeSidebarDrawer);
 
     document.getElementById('globalSearch').addEventListener('input', (e) => {
       searchQuery = e.target.value;
@@ -562,5 +783,6 @@
 
     renderGlossaryModal();
     renderAll();
+    initAmbientCanvas();
   });
 })();
